@@ -38,3 +38,7 @@ All three now pass. The first synonym test only checked for a nonempty list, so 
 ## Limitations and next experiment
 
 Pooling glimpses loses direction. A fridge west of the robot could match a prior record describing a fridge to the east. The three aliases also risk merging distinct items. Next, test mirrored hallway observations and previously unseen synonyms on a separate evaluation set before tuning weights again.
+
+## Weight sensitivity
+
+The agent wrote 16 development queries and 10 separate holdout queries with manually chosen acceptable top IDs or an empty result. Each correct first result or correct abstention earns one point. At a fixed 0.35 cutoff, 77 of 231 five-percentage-point weight combinations scored 16/16 on development. The preset tie-break favoured the smallest squared change from the baseline, retaining 35% room, 45% objects and 20% mission. The selected and baseline models are identical. They scored 9/10 on the holdout. With no room, lamp, desk and notebook, and the goal “inspect desk”, exp_008 scored 0.45 × 2/3 = 0.30. Retrieval abstained despite the expected desk and lamp match. The small, agent-labelled sample cannot establish unique optimal weights. This experiment measures the first result only.

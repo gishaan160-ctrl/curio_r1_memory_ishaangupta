@@ -1,0 +1,22 @@
+231 combinations, 77 tied for first on development cases
+Baseline (35, 45, 20) development 16 / 16
+  Miss: {'location_type': '', 'visible': ['lamp', 'desk', 'notebook'], 'mission': 'inspect desk'} expected (8,) got None
+Holdout 9 / 10
+Selected (35, 45, 20) development 16 / 16
+  Miss: {'location_type': '', 'visible': ['lamp', 'desk', 'notebook'], 'mission': 'inspect desk'} expected (8,) got None
+Holdout 9 / 10
+0.35 supplied 12 / 12 failed: []
+0.35 custom 14 / 14 failed: []
+0 supplied 11 / 12 failed: ['q5_unknown']
+0 custom 11 / 14 failed: ['empty query', 'mission alone cannot identify garden', 'irrelevant hallway']
+[             ok] 1_retrieve
+[             ok] 2_add_observation
+[             ok] 3_failed_actions
+[             ok] 4_conflict
+[             ok] 5_start_and_route
+[             ok] 6_nothing_relevant
+[             ok] 7_door_now
+[             ok] 8_consolidation
+ M starter/memory.py
+?? ../../agent/logs/grid.txt
+?? tests/grid_results.csv

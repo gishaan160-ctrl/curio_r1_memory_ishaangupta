@@ -20,3 +20,6 @@ No required signatures changed. The optional threshold attribute enables the abl
 
 ## Before submitting
 Recording link pending. Review the implementation and proposed decisions, complete AI_USE.md and agent/SETUP.md, and add redacted session exports in agent/logs/. Preserve the existing .git history. Push to a repository reviewers can access and verify the README from a fresh remote clone.
+
+## Weight experiment
+From round1/track1_memory run `python3 tests/grid_search.py`. Inspect tests/grid_results.csv for all 231 development scores. Columns use room, objects, mission order. The script uses only the Python standard library. Editing the development examples is fine. If you tune after seeing the holdout results, reserve fresh examples for your next final check.

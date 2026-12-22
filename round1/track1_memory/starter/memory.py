@@ -54,20 +54,23 @@ class Memory:
         self.beliefs = []
         self.doors = defaultdict(list)
         self.threshold = 0.35
+        self.weights = (0.35, 0.45, 0.20)
 
     def retrieve(self, situation, k=3):
         ranked = []
+        wr, wo, wm = self.weights
         for exp in self.prior:
             old = exp["situation"]
             room = old.get("location_type")
             same = bool(room and room == situation.get("location_type"))
-            score = (0.35 * same + 0.45 * overlap(cues(situation), cues(old))
-                     + 0.20 * overlap(words(situation), words(old)))
+            objects = overlap(cues(situation), cues(old))
+            mission = overlap(words(situation), words(old))
+            score = round(wr * same + wo * objects + wm * mission, 12)
             # Generic lessons may apply anywhere if their mission matches exactly.
             if room == "any" and words(old) and words(old) == words(situation):
                 score = max(score, 0.6)
             # Room alone is weak when both the mission and visible cues disagree.
-            if same and cues(situation) and words(situation) and score == 0.35:
+            if same and cues(situation) and words(situation) and objects == 0 and mission == 0:
                 score = 0.15
             if score >= self.threshold:
                 ranked.append((exp, round(score, 4)))

@@ -10,3 +10,4 @@ The agent initially allowed a room match alone to retrieve irrelevant hallway ex
 Candidate review and personally authored changes: pending. Record any actual changes and how you checked the work. No independent candidate code edits are claimed here.
 
 Decision mock: inapplicable.
+The agent also created the grid search, labelled synthetic cases and interpreted the result.
