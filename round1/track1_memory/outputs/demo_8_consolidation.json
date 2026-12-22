@@ -1,0 +1,26 @@
+{
+  "demo": "8_consolidation",
+  "input": "all prior experiences + current run",
+  "output": [
+    {
+      "fact": "For 'find cup next to saucer', TAKE_PICTURE has failed repeatedly. Check the target and restrictions first.",
+      "location": null,
+      "source": "prior:exp_006,exp_013,exp_014",
+      "observed_at": "2026-12-06",
+      "confidence": 0.75,
+      "status": "inferred",
+      "kind": "inferred",
+      "persistence": "persistent",
+      "supporting": [
+        "exp_006",
+        "exp_013",
+        "exp_014"
+      ],
+      "counterexamples": [
+        "exp_003"
+      ]
+    }
+  ],
+  "status": "ok",
+  "note": ""
+}

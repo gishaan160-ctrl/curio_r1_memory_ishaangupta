@@ -1,4 +1,4 @@
-"""Track 1 starter. Loading, storage and the interface are done. The thinking is yours.
+"""Track 1. Separate prior retrieval from chronological local evidence.
 
 Replace every `raise NotImplementedError`. You may change anything, as long as the three
 Round 2 functions (add_event, get_context, get_start_information) keep their inputs and outputs.
@@ -63,6 +63,12 @@ class Memory:
             same = bool(room and room == situation.get("location_type"))
             score = (0.35 * same + 0.45 * overlap(cues(situation), cues(old))
                      + 0.20 * overlap(words(situation), words(old)))
+            # Generic lessons may apply anywhere if their mission matches exactly.
+            if room == "any" and words(old) and words(old) == words(situation):
+                score = max(score, 0.6)
+            # Room alone is weak when both the mission and visible cues disagree.
+            if same and cues(situation) and words(situation) and score == 0.35:
+                score = 0.15
             if score >= self.threshold:
                 ranked.append((exp, round(score, 4)))
         ranked.sort(key=lambda pair: (-pair[1], pair[0]["id"]))

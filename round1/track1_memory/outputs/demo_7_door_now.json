@@ -1,0 +1,114 @@
+{
+  "demo": "7_door_now",
+  "input": {
+    "id": "q6_door_now",
+    "situation": {
+      "location_type": "hallway",
+      "location_id": "L1",
+      "mission": "find cup"
+    },
+    "note": "Use current_run_door_changes.jsonl. North from L1 was locked (step 2), worked (step 6), then locked again (step 9). What does your memory say about that door now, and what history does it keep?"
+  },
+  "output": {
+    "prior": [],
+    "current_run": [
+      {
+        "last_observation": {
+          "step": 9,
+          "location_id": "L1",
+          "pose": {
+            "x": 0.0,
+            "y": 4.0,
+            "heading": "S"
+          },
+          "observed": [
+            {
+              "label": "plant",
+              "attributes": {
+                "color": "green"
+              },
+              "partially_visible": false
+            }
+          ],
+          "action": {
+            "action": "MOVE_TO_ADJACENT_LOCATION",
+            "direction": "N"
+          },
+          "outcome": {
+            "status": "failed",
+            "reason": "door_locked"
+          },
+          "arrived_at": "L1"
+        }
+      },
+      {
+        "location": "L1",
+        "direction": "N",
+        "current": "door_locked",
+        "source": "step:9",
+        "history": [
+          {
+            "fact": "L1 N: door_locked",
+            "location": "L1",
+            "source": "step:2",
+            "observed_at": 2,
+            "confidence": 1.0,
+            "status": "contradicted",
+            "kind": "observed",
+            "persistence": "temporary",
+            "supporting": [],
+            "counterexamples": []
+          },
+          {
+            "fact": "L1 N: open",
+            "location": "L1",
+            "source": "step:6",
+            "observed_at": 6,
+            "confidence": 1.0,
+            "status": "contradicted",
+            "kind": "observed",
+            "persistence": "temporary",
+            "supporting": [],
+            "counterexamples": []
+          },
+          {
+            "fact": "L1 N: door_locked",
+            "location": "L1",
+            "source": "step:9",
+            "observed_at": 9,
+            "confidence": 1.0,
+            "status": "known",
+            "kind": "observed",
+            "persistence": "temporary",
+            "supporting": [],
+            "counterexamples": []
+          }
+        ]
+      },
+      {
+        "location": "L1",
+        "direction": "W",
+        "current": "open",
+        "source": "step:3",
+        "history": [
+          {
+            "fact": "L1 W: open",
+            "location": "L1",
+            "source": "step:3",
+            "observed_at": 3,
+            "confidence": 1.0,
+            "status": "known",
+            "kind": "observed",
+            "persistence": "temporary",
+            "supporting": [],
+            "counterexamples": []
+          }
+        ]
+      }
+    ],
+    "conflicts": [],
+    "unknowns": []
+  },
+  "status": "ok",
+  "note": ""
+}

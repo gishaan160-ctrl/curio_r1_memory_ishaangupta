@@ -48,6 +48,7 @@ def evaluate(threshold):
     custom["empty query"] = not x.retrieve({})
     custom["mission alone cannot identify garden"] = not x.retrieve(dict(location_type="garden",visible=["tree"],mission="find cup"))
     custom["return without room"] = bool(x.retrieve(dict(mission="return to start")))
+    custom["synonym for vacuum"] = bool(x.retrieve(dict(visible=["hoover"])))
     custom["zero limit"] = not x.retrieve(queries[0]["situation"],0)
     custom["irrelevant hallway"] = not x.retrieve(dict(location_type="hallway",visible=["violin"],mission="tune violin"))
     custom["untried exit"] = len(x.get_context(dict(location_id="L1",exits=["E",{"direction":"N"}]))["unknowns"]) == 2
