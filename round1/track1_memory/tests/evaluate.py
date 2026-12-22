@@ -2,7 +2,7 @@
 import json
 import sys
 from pathlib import Path
-from copy import deepcopy
+
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "starter"))
@@ -47,8 +47,8 @@ def evaluate(threshold):
     custom["unseen room"] = x.last_seen_at("L8") is None
     custom["empty query"] = not x.retrieve({})
     custom["mission alone cannot identify garden"] = not x.retrieve(dict(location_type="garden",visible=["tree"],mission="find cup"))
-    custom["return without room"] = bool(x.retrieve(dict(mission="return to start")))
-    custom["synonym for vacuum"] = bool(x.retrieve(dict(visible=["hoover"])))
+    custom["return without room"] = [e["id"] for e, _ in x.retrieve(dict(mission="return to start"), 1)] == ["exp_016"]
+    custom["synonym for vacuum"] = [e["id"] for e, _ in x.retrieve(dict(visible=["hoover"]), 1)] == ["exp_018"]
     custom["zero limit"] = not x.retrieve(queries[0]["situation"],0)
     custom["irrelevant hallway"] = not x.retrieve(dict(location_type="hallway",visible=["violin"],mission="tune violin"))
     custom["untried exit"] = len(x.get_context(dict(location_id="L1",exits=["E",{"direction":"N"}]))["unknowns"]) == 2

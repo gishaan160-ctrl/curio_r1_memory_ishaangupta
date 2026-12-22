@@ -1,7 +1,4 @@
 """Track 1. Separate prior retrieval from chronological local evidence.
-
-Replace every `raise NotImplementedError`. You may change anything, as long as the three
-Round 2 functions (add_event, get_context, get_start_information) keep their inputs and outputs.
 """
 import json
 from dataclasses import dataclass, field, asdict
@@ -30,13 +27,16 @@ from copy import deepcopy
 MOVE = "MOVE_TO_ADJACENT_LOCATION"
 
 
+ALIASES = {"hoover": "vacuum", "refrigerator": "fridge", "mug": "cup"}
+
+
 def cues(s):
     labels = set(s.get("visible", []))
     labels.update(d["label"] for d in s.get("detections", []))
     glimpses = s.get("glimpses") or (s.get("last_outcome") or {}).get("glimpses", {})
     for items in glimpses.values():
         labels.update(items)
-    return {x.lower() for x in labels}
+    return {ALIASES.get(x.lower(), x.lower()) for x in labels}
 
 
 def words(s):
