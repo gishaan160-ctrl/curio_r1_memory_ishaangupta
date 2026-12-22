@@ -1,0 +1,188 @@
++ cd round1/track1_memory
++ python starter/run_demos.py
+[not_implemented] 1_retrieve
+[not_implemented] 2_add_observation
+[not_implemented] 3_failed_actions
+[not_implemented] 4_conflict
+[not_implemented] 5_start_and_route
+[not_implemented] 6_nothing_relevant
+[not_implemented] 7_door_now
+[not_implemented] 8_consolidation
++ sed -i '/^class Memory:/,$d' starter/memory.py
++ cat
++ python starter/run_demos.py
+[             ok] 1_retrieve
+[             ok] 2_add_observation
+[             ok] 3_failed_actions
+[             ok] 4_conflict
+[             ok] 5_start_and_route
+[             ok] 6_nothing_relevant
+[             ok] 7_door_now
+[             ok] 8_consolidation
++ cat outputs/demo_8_consolidation.json
+{
+  "demo": "8_consolidation",
+  "input": "all prior experiences + current run",
+  "output": [
+    {
+      "fact": "For 'find cup next to saucer', TAKE_PICTURE has failed repeatedly. Check the target and restrictions first.",
+      "location": null,
+      "source": "prior:exp_006,exp_013,exp_014",
+      "observed_at": "2026-12-06",
+      "confidence": 0.75,
+      "status": "inferred",
+      "kind": "inferred",
+      "persistence": "persistent",
+      "supporting": [
+        "exp_006",
+        "exp_013",
+        "exp_014"
+      ],
+      "counterexamples": [
+        "exp_003"
+      ]
+    }
+  ],
+  "status": "ok",
+  "note": ""
+}+ git add starter/memory.py
++ git commit -m 'Rank prior records, track directional evidence and consolidate recurring failures'
+[main 73575e5] Rank prior records, track directional evidence and consolidate recurring failures
+ 1 file changed, 126 insertions(+), 24 deletions(-)
++ cd round1/track1_memory
++ mkdir tests
++ cat
++ python tests/evaluate.py
+0.35 supplied 12 / 12 failed: []
+0.35 custom 11 / 13 failed: ['return without room', 'irrelevant hallway']
+0 supplied 11 / 12 failed: ['q5_unknown']
+0 custom 10 / 13 failed: ['empty query', 'mission alone cannot identify garden', 'irrelevant hallway']
++ git add tests
++ git commit -m 'Measure retrieval and event behaviour with and without the cutoff'
+[main 1ba4f45] Measure retrieval and event behaviour with and without the cutoff
+ 1 file changed, 74 insertions(+)
+ create mode 100644 round1/track1_memory/tests/evaluate.py
++ cd round1/track1_memory
++ sed -i '/custom\["zero limit"\]/i\    custom["synonym for vacuum"] = bool(x.retrieve(dict(visible=["hoover"])))' tests/evaluate.py
++ python tests/evaluate.py
+0.35 supplied 12 / 12 failed: []
+0.35 custom 11 / 14 failed: ['return without room', 'synonym for vacuum', 'irrelevant hallway']
+0 supplied 11 / 12 failed: ['q5_unknown']
+0 custom 11 / 14 failed: ['empty query', 'mission alone cannot identify garden', 'irrelevant hallway']
++ python -
++ head -6 starter/memory.py
+"""Track 1. Separate prior retrieval from chronological local evidence.
+
+Replace every `raise NotImplementedError`. You may change anything, as long as the three
+Round 2 functions (add_event, get_context, get_start_information) keep their inputs and outputs.
+"""
+import json
++ python tests/evaluate.py
+0.35 supplied 12 / 12 failed: []
+0.35 custom 13 / 14 failed: ['synonym for vacuum']
+0 supplied 11 / 12 failed: ['q5_unknown']
+0 custom 11 / 14 failed: ['empty query', 'mission alone cannot identify garden', 'irrelevant hallway']
++ python starter/run_demos.py
+[             ok] 1_retrieve
+[             ok] 2_add_observation
+[             ok] 3_failed_actions
+[             ok] 4_conflict
+[             ok] 5_start_and_route
+[             ok] 6_nothing_relevant
+[             ok] 7_door_now
+[             ok] 8_consolidation
++ git add starter tests outputs
++ git commit -m 'Handle global lessons and reject unrelated room-only matches after stress tests'
+[main 74fd0e7] Handle global lessons and reject unrelated room-only matches after stress tests
+ 10 files changed, 568 insertions(+), 1 deletion(-)
+ create mode 100644 round1/track1_memory/outputs/demo_1_retrieve.json
+ create mode 100644 round1/track1_memory/outputs/demo_2_add_observation.json
+ create mode 100644 round1/track1_memory/outputs/demo_3_failed_actions.json
+ create mode 100644 round1/track1_memory/outputs/demo_4_conflict.json
+ create mode 100644 round1/track1_memory/outputs/demo_5_start_and_route.json
+ create mode 100644 round1/track1_memory/outputs/demo_6_nothing_relevant.json
+ create mode 100644 round1/track1_memory/outputs/demo_7_door_now.json
+ create mode 100644 round1/track1_memory/outputs/demo_8_consolidation.json
++ cd ../..
++ python smoke_test.py
+ok    python version
+ok    pillow installed
+ok    simulator reset and one step
+ok    track 1 starter imports
+ok    track 2 starter imports
+ok    track 3 starter imports
+
+all good, pick a track
++ cat DECISIONS_TEMPLATE.md DEVLOG_TEMPLATE.md
+# Decisions
+
+Copy this to `DECISIONS.md`. Add an entry for each important technical decision.
+
+## Example: how to rank prior examples (Memory)
+- Chose: a weighted overlap score on room type, visible objects and mission.
+- Why: easy to explain, and the threshold is easy to tune.
+- Considered and rejected: BM25, because 22 examples are too few to need it.
+
+## <your decision>
+- Chose:
+- Why:
+- Considered and rejected:
+# Development log
+
+Copy this to `DEVLOG.md`. Write one dated entry for every day you work. A few lines is enough.
+
+## 2026-12-21
+- Did:
+- Broke / got stuck on:
+- Next:
++ cd round1/track1_memory
++ head -7 starter/memory.py
+"""Track 1. Separate prior retrieval from chronological local evidence.
+
+Replace every `raise NotImplementedError`. You may change anything, as long as the three
+Round 2 functions (add_event, get_context, get_start_information) keep their inputs and outputs.
+"""
+import json
+from dataclasses import dataclass, field, asdict
++ python tests/evaluate.py
+0.35 supplied 12 / 12 failed: []
+0.35 custom 13 / 14 failed: ['synonym for vacuum']
+0 supplied 11 / 12 failed: ['q5_unknown']
+0 custom 11 / 14 failed: ['empty query', 'mission alone cannot identify garden', 'irrelevant hallway']
++ python -
+1_retrieve [[{'id': 'exp_003', 'environment': 'house_A', 'situation': {'loca
+2_add_observation {'step': 12, 'location_id': 'L1', 'observed': [{'label': 'plant',
+3_failed_actions [{'step': 4, 'location_id': 'L1', 'pose': {'x': 0.0, 'y': 4.0, 'h
+4_conflict {'prior': [[{'id': 'exp_001', 'environment': 'house_A', 'situatio
+5_start_and_route {'start': 'L0', 'route': ['L0', 'L1', 'L3', 'L5', 'L4', 'L7', 'L4
+6_nothing_relevant []
+7_door_now {'prior': [], 'current_run': [{'last_observation': {'step': 9, 'l
+8_consolidation [{'fact': "For 'find cup next to saucer', TAKE_PICTURE has failed
++ cd round1/track1_memory
++ python -
++ python tests/evaluate.py
+0.35 supplied 12 / 12 failed: []
+0.35 custom 13 / 14 failed: ['synonym for vacuum']
+0 supplied 11 / 12 failed: ['q5_unknown']
+0 custom 10 / 14 failed: ['empty query', 'mission alone cannot identify garden', 'synonym for vacuum', 'irrelevant hallway']
++ sed -i '2,5c\"""' starter/memory.py
++ sed -i '/^def cues/i ALIASES = {"hoover": "vacuum", "refrigerator": "fridge", "mug": "cup"}\n\n' starter/memory.py
++ sed -i 's/return {x.lower() for x in labels}/return {ALIASES.get(x.lower(), x.lower()) for x in labels}/' starter/memory.py
++ python tests/evaluate.py
+0.35 supplied 12 / 12 failed: []
+0.35 custom 14 / 14 failed: []
+0 supplied 11 / 12 failed: ['q5_unknown']
+0 custom 11 / 14 failed: ['empty query', 'mission alone cannot identify garden', 'irrelevant hallway']
++ python starter/run_demos.py
+[             ok] 1_retrieve
+[             ok] 2_add_observation
+[             ok] 3_failed_actions
+[             ok] 4_conflict
+[             ok] 5_start_and_route
+[             ok] 6_nothing_relevant
+[             ok] 7_door_now
+[             ok] 8_consolidation
++ git add starter outputs tests
++ git commit -m 'Normalize three common labels and verify precise top matches'
+[main 516b426] Normalize three common labels and verify precise top matches
+ 3 files changed, 8 insertions(+), 8 deletions(-)
