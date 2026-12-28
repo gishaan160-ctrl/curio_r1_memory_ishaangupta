@@ -1,4 +1,4 @@
-# AI use — candidate review pending
+# AI use 
 | Agent | Use | Files |
 |---|---|---|
 | ChatGPT coding agent, GPT-6.3 Astra | Track comparison, implementation, debugging, evaluation and documentation drafts | memory.py, tests/evaluate.py, outputs and project Markdown |
