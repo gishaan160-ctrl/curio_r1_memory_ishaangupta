@@ -1,7 +1,10 @@
 # AI use 
 | Agent | Use | Files |
 |---|---|---|
-| ChatGPT coding agent, GPT-6.3 Astra, Claude.ai , Sonnet 5.6 | Track comparison, implementation, debugging, evaluation and documentation drafts | memory.py, tests/evaluate.py, outputs and project Markdown |
+| ChatGPT coding agent, GPT-6.3 Astra | Track comparison, implementation, debugging, evaluation and documentation drafts | memory.py, tests/evaluate.py, outputs and project Markdown |
+|---|---|---|
+|Claude (Claude Sonnet 5.6) | Code review, running tests, submission checklist| memory.py|
+
 
 I requested a comparison and questionnaire and selected Memory. The agent divided implementation into retrieval, current evidence, consolidation and evaluation.
 
