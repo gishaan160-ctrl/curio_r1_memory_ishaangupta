@@ -13,6 +13,7 @@ Door records are indexed by departure room and direction. Each new observation a
 For each prior example the score adds 0.35 for matching room type, 0.45 times object overlap and 0.20 times mission word overlap. Overlap is intersection size divided by union size, with empty unions scoring zero. Objects include doorway glimpses. A small alias table normalizes three common labels. A complete disagreement on both objects and mission reduces a room-only match to 0.15 when both query fields are present. A matching mission for a room-independent example earns at least 0.60. Keep the top three at or above 0.35 and break ties by ID. For the dining query exp_003 scores 0.85, from 0.35 + 0.45 × 2/3 + 0.20.
 
 Consolidation groups prior records by action and mission before the first comma. Three failed photos (exp_006, exp_013, exp_014) suggest checking the target and restrictions before photographing. The success exp_003 reduces support from 3/3 to 3/4. This fraction describes distinct records. It is sensitive to how the examples were selected and ignores times_observed. The lesson is a warning, not a prediction of the next photo's success.
+No lesson is created unless failures outnumber successes, so a tie or a successful majority produces none.
 
 ## Evaluation
 
