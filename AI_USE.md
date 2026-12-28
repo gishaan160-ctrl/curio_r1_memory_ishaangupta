@@ -2,7 +2,6 @@
 | Agent | Use | Files |
 |---|---|---|
 | ChatGPT coding agent, GPT-6.3 Astra | Track comparison, implementation, debugging, evaluation and documentation drafts | memory.py, tests/evaluate.py, outputs and project Markdown |
-|---|---|---|
 |Claude (Claude Sonnet 5.6) | Code review, running tests, submission checklist| memory.py|
 
 
