@@ -14,3 +14,5 @@ Made changes in the code wherever necessary and made the code better.
 To commit changes in the documentation file
 Also rechecking the code files with claude; found a place where it could eleminate a bug and implemented the fix.
 Final commits and run through of the files.
+## NOTE
+I wasn't able to work on the document from 25th-29th as I was out on a trip from 25th of decemeber, afternoon to 3rd january.
