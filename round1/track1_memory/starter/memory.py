@@ -170,7 +170,7 @@ class Memory:
         for (goal, action), examples in groups.items():
             support = [e["id"] for e in examples if e["outcome"] == "failure"]
             counter = [e["id"] for e in examples if e["outcome"] == "success"]
-                        if len(support) < min_support or len(support) <= len(counter):
+            if len(support) < min_support or len(support) <= len(counter):
                 continue
             lessons.append(Belief(
                 f"For '{goal}', {action} has failed repeatedly. Check the target and restrictions first.",
