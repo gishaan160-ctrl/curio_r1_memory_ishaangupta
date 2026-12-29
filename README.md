@@ -20,6 +20,9 @@ No required signatures changed. The optional threshold attribute enables the abl
 ## Weight experiment
 From round1/track1_memory run `python3 tests/grid_search.py`. Inspect tests/grid_results.csv for all 231 development scores. Columns use room, objects, mission order. The script uses only the Python standard library. Editing the development examples is fine. If you tune after seeing the holdout results, reserve fresh examples for your next final check.
 
+## Screen Recording
+https://drive.google.com/file/d/1STCVUluE7fV7w59B1wFCYlLhflOAfXSt/view?usp=drive_link
+
 ## Limitations
 1. No agent integration yet: The memory component is not yet integrated with an acting agent.
 2. Context-dependent retrieval: Past-experience retrieval works best when queries include both a mission and a room type.
