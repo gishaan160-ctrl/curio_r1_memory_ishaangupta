@@ -21,7 +21,7 @@ No required signatures changed. The optional threshold attribute enables the abl
 From round1/track1_memory run `python3 tests/grid_search.py`. Inspect tests/grid_results.csv for all 231 development scores. Columns use room, objects, mission order. The script uses only the Python standard library. Editing the development examples is fine. If you tune after seeing the holdout results, reserve fresh examples for your next final check.
 
 ## Limitations
-- The memory component is not yet connected to an acting agent.
-- Past-experience retrieval works best when the query includes a mission and room type.
-- Consolidated lessons are not returned by `get_context`.
-- Contradiction tracking covers door states, not object sightings.
+1. No agent integration yet: The memory component is not yet integrated with an acting agent.
+2. Context-dependent retrieval: Past-experience retrieval works best when queries include both a mission and a room type.
+3. Lesson retrieval: Consolidated lessons are stored but are not currently returned by get_context.
+4. Limited contradiction tracking: Contradiction detection currently covers door states but does not extend to object sightings.
